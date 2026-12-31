@@ -1,0 +1,11 @@
+problem,tests,line,status,change
+Java/148,dataset,27,SURVIVED,changed conditional boundary
+Java/148,improved,27,SURVIVED,changed conditional boundary
+Java/126,dataset,26,SURVIVED,changed conditional boundary
+Java/127,dataset,38,NO_COVERAGE,changed conditional boundary
+Java/127,dataset,39,NO_COVERAGE,Replaced integer modulus with multiplication
+Java/127,dataset,35,SURVIVED,negated conditional
+Java/127,dataset,38,NO_COVERAGE,negated conditional
+Java/127,dataset,39,NO_COVERAGE,negated conditional
+Java/127,dataset,40,NO_COVERAGE,replaced return value with "" for Solution::intersection
+Java/127,dataset,43,NO_COVERAGE,replaced return value with "" for Solution::intersection

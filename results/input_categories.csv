@@ -1,0 +1,41 @@
+problem,tests,category,test_cases
+Java/148,dataset,boundary: first and last planet,0
+Java/148,dataset,boundary: neighboring planets,1
+Java/148,dataset,boundary: same planet,1
+Java/148,dataset,empty: empty name,0
+Java/148,dataset,invalid: first name is not a planet,0
+Java/148,dataset,invalid: second name is not a planet,1
+Java/148,dataset,normal: planets in between,4
+Java/148,improved,boundary: first and last planet,1
+Java/148,improved,boundary: neighboring planets,1
+Java/148,improved,boundary: same planet,1
+Java/148,improved,empty: empty name,1
+Java/148,improved,invalid: first name is not a planet,2
+Java/148,improved,invalid: second name is not a planet,1
+Java/148,improved,normal: planets in between,5
+Java/126,dataset,boundary: repeated number at the end,0
+Java/126,dataset,boundary: single item,2
+Java/126,dataset,empty: no items,1
+Java/126,dataset,large: number above 127,0
+Java/126,dataset,normal: several items,10
+Java/126,improved,boundary: repeated number at the end,3
+Java/126,improved,boundary: single item,2
+Java/126,improved,empty: no items,1
+Java/126,improved,large: number above 127,1
+Java/126,improved,normal: several items,13
+Java/127,dataset,boundary: length 0 (one shared point),3
+Java/127,dataset,boundary: length 1,2
+Java/127,dataset,boundary: length 2 (smallest prime),2
+Java/127,dataset,empty: no overlap,1
+Java/127,dataset,large: length above 100,0
+Java/127,dataset,normal: length is a prime above 2,0
+Java/127,dataset,normal: length is even and not a prime,0
+Java/127,dataset,normal: length is odd and not a prime,0
+Java/127,improved,boundary: length 0 (one shared point),3
+Java/127,improved,boundary: length 1,2
+Java/127,improved,boundary: length 2 (smallest prime),2
+Java/127,improved,empty: no overlap,1
+Java/127,improved,large: length above 100,1
+Java/127,improved,normal: length is a prime above 2,2
+Java/127,improved,normal: length is even and not a prime,1
+Java/127,improved,normal: length is odd and not a prime,1

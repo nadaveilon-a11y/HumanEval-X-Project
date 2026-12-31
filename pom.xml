@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>testquality</groupId>
+  <artifactId>humaneval-test-quality</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>HumanEval-X Test Quality</name>
+  <description>Measures the quality of HumanEval-X Java test suites.</description>
+
+  <properties>
+    <!-- Java 17 language level, so any JDK from 17 upwards can build the project -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jacoco.version>0.8.16</jacoco.version>
+  </properties>
+
+  <dependencies>
+    <!-- Reads the dataset, which is in JSON format -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.15.0</version>
+    </dependency>
+    <!-- JaCoCo: the agent records which code runs, the core library reads the recording -->
+    <dependency>
+      <groupId>org.jacoco</groupId>
+      <artifactId>org.jacoco.agent</artifactId>
+      <version>${jacoco.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jacoco</groupId>
+      <artifactId>org.jacoco.core</artifactId>
+      <version>${jacoco.version}</version>
+    </dependency>
+    <!-- PIT creates the mutants and runs the tests on each one -->
+    <dependency>
+      <groupId>org.pitest</groupId>
+      <artifactId>pitest-command-line</artifactId>
+      <version>1.31.1</version>
+    </dependency>
+    <!-- PIT can only run tests written for a test framework -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+    </dependency>
+    <!-- Draws the charts -->
+    <dependency>
+      <groupId>org.knowm.xchart</groupId>
+      <artifactId>xchart</artifactId>
+      <version>4.0.4</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Runs the program with: mvnw compile exec:exec -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <configuration>
+          <executable>${java.home}/bin/java</executable>
+          <arguments>
+            <argument>-classpath</argument>
+            <classpath/>
+            <argument>testquality.App</argument>
+          </arguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,7 @@
+problem,tests,test_cases,lines_covered,lines_total,branches_covered,branches_total,branch_percent,mutants_detected,mutants_total,mutation_percent,categories_tested,categories_total,category_percent
+Java/148,dataset,7,9,9,7,8,87.5,8,9,88.9,4,7,57.1
+Java/148,improved,10,9,9,8,8,100.0,8,9,88.9,7,7,100.0
+Java/126,dataset,13,9,9,8,8,100.0,11,12,91.7,3,5,60.0
+Java/126,improved,16,9,9,8,8,100.0,12,12,100.0,5,5,100.0
+Java/127,dataset,8,10,14,5,10,50.0,7,14,50.0,4,8,50.0
+Java/127,improved,12,14,14,10,10,100.0,14,14,100.0,8,8,100.0

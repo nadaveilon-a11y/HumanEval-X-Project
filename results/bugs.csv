@@ -1,0 +1,15 @@
+problem,solution,tests,passed
+Java/148,WrongProgram,dataset,true
+Java/148,WrongProgram,improved,false
+Java/148,WrongProgram,mirror,false
+Java/148,reference solution,mirror,true
+Java/126,WrongProgram,dataset,true
+Java/126,WrongProgram,improved,false
+Java/126,WrongProgram,mirror,true
+Java/126,reference solution,mirror,false
+Java/126,reference solution,ReferenceBug,false
+Java/127,WrongProgram,dataset,true
+Java/127,WrongProgram,improved,false
+Java/127,WrongProgram,mirror,true
+Java/127,reference solution,mirror,true
+Java/127,reference solution,ReferenceBug,false

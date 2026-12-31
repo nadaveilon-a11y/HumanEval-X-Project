@@ -1,0 +1,12 @@
+# Build output
+target/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Office lock files
+~$*
