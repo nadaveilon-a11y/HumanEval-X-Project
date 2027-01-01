@@ -43,7 +43,13 @@ public class MutationAnalyzer {
         if (pit.exitValue() != 0) {
             throw new IllegalStateException("PIT failed, see pit.log in " + folder);
         }
-        return readReport(folder.resolve("mutations.xml").toFile());
+        List<Mutant> mutants = readReport(folder.resolve("mutations.xml").toFile());
+        // If PIT cannot load the tests, it still exits with code 0 but detects nothing.
+        if (mutants.stream().noneMatch(Mutant::detected)) {
+            throw new IllegalStateException("PIT detected no mutants, see pit.log in " + folder
+                    + ". This can happen if the project path contains non-English letters.");
+        }
+        return mutants;
     }
 
     /** PIT's report has one "mutation" element for each mutant. */

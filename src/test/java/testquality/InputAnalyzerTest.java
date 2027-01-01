@@ -45,4 +45,12 @@ public class InputAnalyzerTest {
         assertTrue(belongs("Java/127", odd, "[-4, 5] [-9, 7]"));
         assertTrue(belongs("Java/127", "empty: no overlap", "[1, 2] [3, 5]"));
     }
+
+    @Test
+    public void overlapLongerThanTheLargestInt() {
+        String input = "[-2147483648, 11] [-2147483648, 11]";
+        assertTrue(belongs("Java/127", "large: length above 100", input));
+        assertTrue(belongs("Java/127", "normal: length is a prime above 2", input));
+        assertFalse(belongs("Java/127", "empty: no overlap", input));
+    }
 }

@@ -22,6 +22,9 @@ is downloaded automatically, including Maven. The project was tested with JDK 25
 
 If Java is not found, set the `JAVA_HOME` environment variable to the folder of your JDK.
 
+The path of the project folder should contain only English letters. Otherwise, Java or PIT may not
+find the files of the tool.
+
 ## Run
 
 Run one command in the project folder. It repeats the whole evaluation and takes less than a minute
@@ -52,6 +55,9 @@ example `.\mvnw.cmd test`.
 If it fails with "Could not find or load main class", an open code editor may be rebuilding the project
 at the same moment. Close the editor and run the command again.
 
+If it fails with "No compiler is provided in this environment", Maven is using an old Java or a JRE, which
+has no compiler. Set `JAVA_HOME` to the folder of a JDK, version 17 or newer.
+
 ## Results
 
 The command writes these files to the `results` folder:
@@ -62,6 +68,7 @@ The command writes these files to the `results` folder:
 | `surviving_mutants.csv` | Every mutant that the tests did not detect |
 | `input_categories.csv` | How many test cases belong to each kind of input |
 | `bugs.csv` | Whether the wrong programs and the reference solutions pass the tests, including the mirror tests |
+| `examples.csv` | The expected and actual answers for the examples in the report |
 | `dataset_quality.png` | Chart: the three measures for the dataset's tests |
 | `mutants_before_after.png` | Chart: mutants detected by the dataset's tests and by our improved tests |
 | `inputs_before_after.png` | Chart: input categories tested by the dataset's tests and by our improved tests |
@@ -82,7 +89,7 @@ two planets.
 |---|---|
 | `src` | The evaluation tool and its tests. Start reading at `App.java`. |
 | `data` | The Java part of HumanEval-X, unmodified |
-| `experiments` | Our improved tests, wrong programs, mirror tests, and tests that show bugs in the reference solutions |
+| `experiments` | Our improved tests, wrong programs, mirror tests, tests that show bugs in the reference solutions, and the examples from the report |
 | `results` | The output of the tool |
 
 ## Dependencies

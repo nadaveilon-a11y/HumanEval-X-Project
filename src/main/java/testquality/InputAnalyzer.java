@@ -99,14 +99,15 @@ public class InputAnalyzer {
     }
 
     /** Returns the length of the overlap of two intervals. It is negative if they do not meet. */
-    private static int overlap(String input) {
+    private static long overlap(String input) {
         // "[1, 2] [2, 3]" becomes "[1, 2, 2, 3]"
         int[] ends = numbers(input.replace("] [", ", "));
-        return Math.min(ends[1], ends[3]) - Math.max(ends[0], ends[2]);
+        // The length can be above the largest int, so calculate it with long.
+        return (long) Math.min(ends[1], ends[3]) - Math.max(ends[0], ends[2]);
     }
 
-    private static boolean isPrime(int number) {
-        for (int i = 2; i < number; i++) {
+    private static boolean isPrime(long number) {
+        for (long i = 2; i * i <= number; i++) {
             if (number % i == 0) {
                 return false;
             }

@@ -21,6 +21,7 @@ public class App {
     private static final List<String> survivors = new ArrayList<>(List.of("problem,tests,line,status,change"));
     private static final List<String> categories = new ArrayList<>(List.of("problem,tests,category,test_cases"));
     private static final List<String> bugs = new ArrayList<>(List.of("problem,solution,tests,passed"));
+    private static final List<String> examples = new ArrayList<>(List.of("problem,solution,input,expected,actual"));
 
     public static void main(String[] args) throws Exception {
         // One easy, one medium and one harder problem.
@@ -34,6 +35,7 @@ public class App {
         Files.write(RESULTS.resolve("surviving_mutants.csv"), survivors);
         Files.write(RESULTS.resolve("input_categories.csv"), categories);
         Files.write(RESULTS.resolve("bugs.csv"), bugs);
+        Files.write(RESULTS.resolve("examples.csv"), examples);
         ChartMaker.drawAll(RESULTS);
         System.out.println("Done. The tables and charts are in the results folder.");
     }
@@ -69,6 +71,46 @@ public class App {
             boolean passesBugTest = passes(problem.referenceSolution(), bugTest, workFolder.resolve("bug"));
             bugs.add(problem.task_id() + ",reference solution,ReferenceBug," + passesBugTest);
         }
+
+        // Save the answers for the examples in our report.
+        Path exampleFile = ourFiles.resolve("Examples.java");
+        switch (problem.task_id()) {
+            case "Java/148" -> addExamples(problem, "WrongProgram", wrongProgram, exampleFile, workFolder);
+            case "Java/126" -> {
+                addExamples(problem, "reference solution", problem.referenceSolution(), exampleFile, workFolder);
+                addExamples(problem, "surviving mutant", survivingMutant(problem),
+                        ourFiles.resolve("MutantExample.java"), workFolder);
+            }
+            case "Java/127" ->
+                addExamples(problem, "reference solution", problem.referenceSolution(), exampleFile, workFolder);
+            default -> throw new IllegalArgumentException("Unknown problem");
+        }
+    }
+
+    /** Runs a solution on our examples. The example program prints lines like "input; expected; actual". */
+    private static void addExamples(Problem problem, String name, String solution, Path exampleFile, Path workFolder)
+            throws Exception {
+        Path folder = workFolder.resolve("examples-" + name.replace(' ', '-'));
+        if (!passes(solution, Files.readString(exampleFile), folder)) {
+            throw new IllegalStateException("The examples failed, see errors.txt in " + folder);
+        }
+        for (String line : Files.readAllLines(folder.resolve("output.txt"))) {
+            String row = problem.task_id() + "," + name;
+            for (String value : line.split("; ")) {
+                // A value that contains commas needs quotes in a CSV file.
+                row += "," + (value.contains(",") ? "\"" + value + "\"" : value);
+            }
+            examples.add(row);
+        }
+    }
+
+    /** Makes the same change as the mutant of isSorted that the dataset's tests do not detect. */
+    private static String survivingMutant(Problem problem) {
+        String original = "i < lst.size() - 2";
+        if (!problem.referenceSolution().contains(original)) {
+            throw new IllegalStateException("Cannot create the mutant, the solution does not contain: " + original);
+        }
+        return problem.referenceSolution().replace(original, "i <= lst.size() - 2");
     }
 
     private static boolean passes(String solution, String tests, Path folder) throws Exception {

@@ -1,0 +1,7 @@
+problem,solution,input,expected,actual
+Java/148,WrongProgram,"Pluto, Earth",[],"[Mercury, Venus]"
+Java/126,reference solution,"[1, 2, 2, 2, 3, 4]",false,false
+Java/126,reference solution,"[1001, 1002, 1002, 1002, 1003, 1004]",false,true
+Java/126,reference solution,"[128, 128, 128]",false,true
+Java/126,surviving mutant,"[1, 2, 2]",true,ArrayIndexOutOfBoundsException
+Java/127,reference solution,"[-2147483648, 11] [-2147483648, 11]",YES,NO
